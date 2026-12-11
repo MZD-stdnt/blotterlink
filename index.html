@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlotterLink — Barangay Blotter, Lupon & Digital ID System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="locked">
+  <!-- Authentication / Landing Screen -->
+  <section id="authScreen" class="auth-wrap" aria-label="Authentication">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">
+          <img src="assets/blotterlink-logo.png" alt="BlotterLink Logo" />
+        </div>
+        <div>
+          <h1>BlotterLink</h1>
+          <p id="authBrgy" class="muted">Barangay Silangan, San Mateo, Rizal</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tabLogin" class="auth-tab on" role="tab">Sign In</button>
+        <button type="button" id="tabReg" class="auth-tab" role="tab">Register</button>
+        <button type="button" id="tabForgot" class="auth-tab" role="tab">Recover</button>
+      </div>
+
+      <form id="authForm" class="auth-form" novalidate></form>
+
+      <div class="auth-demo">
+        <small class="muted">
+          <strong>Demo Credentials (password:</strong> <code>demo123</code>):<br />
+          Officials: <code>punong</code> (<code>OFF-PB-001</code>), <code>secretary</code> (<code>OFF-SEC-002</code>), <code>kagawad</code> (<code>OFF-KGD-003</code>), <code>lupon</code> (<code>OFF-LUP-004</code>), <code>desk</code> (<code>OFF-DSK-005</code>)<br />
+          Resident: <code>res1001</code>
+        </small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Shell -->
+  <div id="app" class="app">
+    <aside id="side" class="side" aria-label="Primary Navigation">
+      <div class="side-top">
+        <div class="brand">
+          <span class="brand-badge">
+            <img src="assets/blotterlink-logo.png" alt="BlotterLink Logo" />
+          </span>
+          <div class="brand-txt">
+            <b>BlotterLink</b>
+            <small>KP &amp; Blotter Desk</small>
+          </div>
+        </div>
+      </div>
+
+      <nav id="nav" class="nav"></nav>
+
+      <div class="side-foot">
+        <div class="me-box">
+          <b id="meName">Guest</b>
+          <small id="meRole">Unauthenticated</small>
+        </div>
+        <button type="button" id="logoutBtn" class="btn sm dng" style="width:100%">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="top">
+        <div class="top-left">
+          <button type="button" id="burger" class="icon-btn" aria-label="Toggle navigation">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h1 id="title" class="page-title">Dashboard</h1>
+            <div id="crumb" class="crumb"></div>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <input id="q" class="top-search" type="search" placeholder="Quick search case, resident, ID…" aria-label="Quick search" />
+          <span id="clock" class="clock"></span>
+
+          <button type="button" id="themeBtn" class="icon-btn" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+
+          <div class="bell-wrap">
+            <button type="button" id="bell" class="icon-btn" title="Notifications" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span id="bellN" class="bell-n" hidden></span>
+            </button>
+            <div id="bellMenu" class="bell-menu" hidden></div>
+          </div>
+
+          <button type="button" id="headerLogoutBtn" class="btn sm" title="Sign Out">Sign Out</button>
+        </div>
+      </header>
+
+      <main id="view" class="view"></main>
+    </div>
+  </div>
+
+  <!-- Modal Dialog -->
+  <dialog id="dlg" class="dlg"></dialog>
+
+  <!-- Toast Stack -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>
